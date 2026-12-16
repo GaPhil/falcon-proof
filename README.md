@@ -45,9 +45,20 @@ Toolchain: Lean 4.34.1, Mathlib v4.34.1. The main theorems depend only on Lean's
 | Lemma 3, for a key generator defined in Lean | [`falconTpdGen`](https://github.com/GaPhil/falcon-proof/blob/main/FalconProof/Instance/TpdGen.lean#L276), [`falconTpdGen_lemma3`](https://github.com/GaPhil/falcon-proof/blob/main/FalconProof/Instance/TpdGen.lean#L280); the versions of the theorems above without Lemma 3 as a hypothesis carry the suffix _tpdGen | [`Instance/`](https://github.com/GaPhil/falcon-proof/tree/main/FalconProof/Instance) |
 | Cited results | Lemma 2 ([`lemma2`](https://github.com/GaPhil/falcon-proof/blob/main/FalconProof/Cited/LatticeGauss.lean#L446)), Lemma 4 ([`lemma4`](https://github.com/GaPhil/falcon-proof/blob/main/FalconProof/Cited/Lemma4.lean#L35)), Lemma 5 ([`lemma5`](https://github.com/GaPhil/falcon-proof/blob/main/FalconProof/Cited/LatticeGauss.lean#L322)), [MR04, Lemma 4.4] ([`mr04_lemma44`](https://github.com/GaPhil/falcon-proof/blob/main/FalconProof/Cited/MR04.lean#L76)), [DD18, Lemma 10] ([`dadDucL2_hidx`](https://github.com/GaPhil/falcon-proof/blob/main/FalconProof/Cited/DadDucL2.lean#L30)), [GPV08, Lemma 3.1] ([`gpv08_lemma31`](https://github.com/GaPhil/falcon-proof/blob/main/FalconProof/Cited/GPV08.lean#L190)), Claim 7 [BBD+23] ([`claim7_proof`](https://github.com/GaPhil/falcon-proof/blob/main/FalconProof/Falcon/Claim7.lean#L1615)) | [`Cited/`](https://github.com/GaPhil/falcon-proof/tree/main/FalconProof/Cited), [`Falcon/`](https://github.com/GaPhil/falcon-proof/tree/main/FalconProof/Falcon) |
 
-The only assumption is the concrete hardness of the two lattice problems: the bit-security
-theorems take `Adv^{R-ISIS} ≤ t·2^-λ` and `Adv^{R-SPISIS} ≤ t·2^-λ` as hypotheses (`hISIS`,
-`hSPISIS`), with λ from the lattice estimator.
+The only assumption is the concrete hardness of the two lattice problems, the multi-target problem
+(Q_H + 1)-R-ISIS and the second-preimage problem Q_s-R-SPISIS: the bit-security theorems take
+`Adv ≤ t_A·2^-λ` for both as hypotheses (`hISIS`, `hSPISIS`), with λ from the lattice-estimator.
+
+## Lattice-estimator figures
+
+The paper (§5.1) assumes that t-R-ISIS and t-R-SPISIS instances are as hard as random SIS instances,
+with t = Q_H + 1 for the multi-target problem of Theorem 1 and t = Q_s for the second-preimage
+problem of Theorem 2. It estimates SIS with the lattice-estimator's `SIS.estimate.rough()`, which
+uses the core-SVP methodology (Figure 11): 2^121.2 for Falcon⁺-512 and 2^279.2 for Falcon⁺-1024.
+[`estimator/falcon_sis.sage`](https://github.com/GaPhil/falcon-proof/blob/main/estimator/falcon_sis.sage) reproduces both with estimator commit
+[`67e4e7d`](https://github.com/malb/lattice-estimator/commit/67e4e7d7f658b572128c22698a0fb6226e1e8358) (27 November 2026).
+The Lean theorems state this assumption for the two reductions B and C, as `Adv ≤ t_A·2^-λ` for
+an adversary A running in time t_A, with λ = 120 and λ = 278, the estimates rounded down.
 
 ## Modelling choices
 
