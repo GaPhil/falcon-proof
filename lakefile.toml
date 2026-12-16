@@ -1,0 +1,20 @@
+name = "FalconProof"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["FalconProof"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+weak.linter.style.header = false # project files carry no Mathlib copyright header
+weak.linter.unusedSectionVars = false # many lemmas share one variable block of instances
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "FalconProof"
